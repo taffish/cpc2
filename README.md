@@ -1,34 +1,33 @@
-# taf-cpc2
+# CPC2
 
-TAFFISH wrapper for [CPC2](https://github.com/gao-lab/CPC2_standalone),
-Coding Potential Calculator 2, a tool for classifying transcript coding
-potential from sequence-intrinsic features.
+CPC2 estimates the protein-coding potential of transcript sequences in FASTA files.
 
-This repository packages the CPC2 standalone Python 3 release 1.0.1 as a
-TAFFISH tool app. It installs the official standalone source package, compiles
-the bundled LIBSVM 3.18 tools expected by CPC2, and exposes the upstream
-`CPC2.py` executable through the versioned `taf-cpc2` command.
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `cpc2` · `1.0.1-r1` · [Upstream](https://github.com/gao-lab/CPC2_standalone) · [TAFFISH Hub](https://taffish.github.io/en/apps/cpc2/1.0.1-r1/)
+
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
 ## Installation
 
-Install from the public TAFFISH Hub index:
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`, `linux/arm64`.
 
 ```sh
 taf update
-taf install cpc2
-```
-
-Install the exact release:
-
-```sh
 taf install cpc2 1.0.1-r1
 ```
 
-For local testing before the app is published to the public index:
+## Quick Start
+
+Provide transcript sequences in `transcripts.fa`. Use a new `cpc2-result` prefix without a filename extension.
 
 ```sh
-taf install --from .
+taf-cpc2-v1.0.1-r1 -i transcripts.fa -o cpc2-result
 ```
+
+Open `cpc2-result.txt` for the coding potential results by transcript.
 
 ## Usage
 
@@ -100,7 +99,17 @@ The standalone release reports `CPC2.py 0.1` from its internal `--version`
 option. The packaged upstream release is still CPC2 standalone 1.0.1; use
 `taf-cpc2 --version` for the TAFFISH package version.
 
-## Input And Output
+### TAFFISH help
+
+```sh
+taf-cpc2-v1.0.1-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/cpc2/1.0.1-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+### Input And Output
 
 The standalone `CPC2.py` command accepts transcript sequences in FASTA format:
 
@@ -121,7 +130,50 @@ The CPC2 web server documents additional web-only input conveniences and
 evidence views. This TAFFISH app packages the standalone command-line release,
 so the supported local interface is `CPC2.py` on FASTA input.
 
-## Package
+## Technical Details
+
+Release: [v1.0.1-r1](https://github.com/taffish/cpc2/tree/v1.0.1-r1) · [Package manifest](https://github.com/taffish/cpc2/blob/007aff10f8cc9a28d09046aaf16f34cb372a3f34/taffish.toml) · Image: `ghcr.io/taffish/cpc2:1.0.1-r1`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH wrapper for [CPC2](https://github.com/gao-lab/CPC2_standalone),
+Coding Potential Calculator 2, a tool for classifying transcript coding
+potential from sequence-intrinsic features.
+
+This repository packages the CPC2 standalone Python 3 release 1.0.1 as a
+TAFFISH tool app. It installs the official standalone source package, compiles
+the bundled LIBSVM 3.18 tools expected by CPC2, and exposes the upstream
+`CPC2.py` executable through the versioned `taf-cpc2` command.
+
+</details>
+
+<details>
+<summary>Installation notes and alternatives</summary>
+
+Install from the public TAFFISH Hub index:
+
+```sh
+taf update
+taf install cpc2
+```
+
+Install the exact release:
+
+```sh
+taf install cpc2 1.0.1-r1
+```
+
+To test a local source checkout instead:
+
+```sh
+taf install --from .
+```
+
+</details>
+
+<details>
+<summary>Package</summary>
 
 ```text
 name: cpc2
@@ -131,7 +183,10 @@ kind: tool
 image: ghcr.io/taffish/cpc2:1.0.1-r1
 ```
 
-## Container
+</details>
+
+<details>
+<summary>Container</summary>
 
 The container image is built from `docker/Dockerfile`. It starts from
 `python:3.11-slim-bookworm`, downloads the official `v1.0.1` standalone
@@ -177,7 +232,10 @@ linux/amd64
 linux/arm64
 ```
 
-## Smoke Checks
+</details>
+
+<details>
+<summary>Smoke Checks</summary>
 
 The TAFFISH metadata declares a Docker smoke check:
 
@@ -196,18 +254,10 @@ During TAFFISH Hub indexing, this smoke metadata verifies that the published
 image exposes the expected command surface, keeps CPC2's model and LIBSVM
 layout intact, and can run a minimal local coding-potential prediction.
 
-## Upstream
+</details>
 
-- Project: CPC2 standalone
-- Repository: <https://github.com/gao-lab/CPC2_standalone>
-- Release: <https://github.com/gao-lab/CPC2_standalone/releases/tag/v1.0.1>
-- Web server: <https://cpc2.gao-lab.org/>
-- Bioconda recipe: <https://bioconda.github.io/recipes/cpc2/README.html>
-- Upstream license: GPL-3.0-only
-- Primary citation: Kang et al. 2017, doi:10.1093/nar/gkx428,
-  PMID:28521017
-
-## Maintainer Notes
+<details>
+<summary>Maintainer Notes</summary>
 
 Useful checks before publishing:
 
@@ -220,10 +270,35 @@ docker build --platform linux/arm64 -t ghcr.io/taffish/cpc2:1.0.1-r1-arm64-test 
 docker run --rm ghcr.io/taffish/cpc2:1.0.1-r1 CPC2.py -h
 ```
 
-If you run `taf build` during local checks, remove generated files under
-`target/` before handing the app back or publishing; `taf publish --build`
-should generate the release artifact.
+After a local `taf build`, keep only `target/.gitkeep` under `target/`
+before handoff or publication. By default, `taf publish` publishes the source
+without building a wrapper.
+
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: GPL-3.0-only.
+
+### Upstream
+
+- Project: CPC2 standalone
+- Repository: <https://github.com/gao-lab/CPC2_standalone>
+- Release: <https://github.com/gao-lab/CPC2_standalone/releases/tag/v1.0.1>
+- Web server: <https://cpc2.gao-lab.org/>
+- Bioconda recipe: <https://bioconda.github.io/recipes/cpc2/README.html>
+- Upstream license: GPL-3.0-only
+- Primary citation: Kang et al. 2017, doi:10.1093/nar/gkx428,
+  PMID:28521017
+
+### Packaging and third-party terms
 
 The repository wrapper files are licensed under Apache-2.0. Upstream CPC2
 standalone is distributed under GPL-3.0-only, and third-party runtime
 components are distributed under their own upstream licenses.
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
