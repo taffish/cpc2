@@ -8,6 +8,10 @@ CPC2 estimates the protein-coding potential of transcript sequences in FASTA fil
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+CPC2 standalone 1.0.1 includes `CPC2.py`, its coding-potential model files and the LIBSVM utilities `svm-scale` and `svm-predict`. The script itself reports `CPC2.py 0.1`.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
