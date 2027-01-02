@@ -8,7 +8,7 @@ CPC2 is developed by the [CPC2 project](https://github.com/gao-lab/CPC2_standalo
 
 **TAFFISH Tool** · `cpc2` · `1.0.1-r1`
 
-📖 **Usage guide** — Explore commands and parameters on [TAFFISH Hub](https://taffish.github.io/en/apps/cpc2/1.0.1-r1/).\
+📖 **Usage guide** — See how to install and use this version on [TAFFISH Hub](https://taffish.github.io/en/apps/cpc2/1.0.1-r1/).\
 📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/cpc2) and [GHCR](https://github.com/taffish/cpc2/pkgs/container/cpc2).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
